@@ -1,0 +1,35 @@
+name: Supabase Keep Alive
+
+on:
+  schedule:
+    # S'exécute automatiquement tous les 3 jours à minuit UTC
+    - cron: "0 0 */1 * *"
+  # Permet de déclencher le test manuellement depuis GitHub Actions
+  workflow_dispatch:
+
+jobs:
+  keep-alive:
+    name: Ping Supabase API
+    runs-on: ubuntu-latest
+    steps:
+      - name: Envoyer une requête Keep-Alive vers Supabase
+        run: |
+          if [ -z "${{ secrets.SUPABASE_URL }}" ] || [ -z "${{ secrets.SUPABASE_ANON_KEY }}" ]; then
+            echo "❌ Erreur: SUPABASE_URL ou SUPABASE_ANON_KEY manquant dans les Secrets GitHub."
+            exit 1
+          fi
+
+          STATUS_CODE=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+            "${{ secrets.SUPABASE_URL }}/rest/v1/")
+
+          echo "Réponse Supabase HTTP status: $STATUS_CODE"
+
+          # Un code 2xx, 3xx ou 404 sur la racine confirme que l'API et la base sont contactées
+          if [ "$STATUS_CODE" -ge 200 ] && [ "$STATUS_CODE" -lt 500 ]; then
+            echo "✅ Requête réussie, projet Supabase maintenu actif !"
+          else
+            echo "⚠️ Attention: Code statut inattendu: $STATUS_CODE"
+            exit 1
+          fi

@@ -1,0 +1,23 @@
+name: CI
+
+# Exécutée sur toutes les branches, à chaque push et à chaque pull request
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: ['**']
+  workflow_dispatch:
+
+jobs:
+  lint-build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm install
+      - run: npx ng lint
+      - run: npx ng build
+      - run: npx ng test --watch=false

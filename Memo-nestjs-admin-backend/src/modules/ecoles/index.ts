@@ -1,0 +1,14 @@
+export { EcolesModule } from './ecoles.module';
+export { EcolesService } from './ecoles.service';
+export { Ecole, StatutEcole, ModeDepassement } from './entities/ecole.entity';
+export { EcoleCreeeEvent } from './events/ecole-creee.event';
+export { EcoleModifieeEvent } from './events/ecole-modifiee.event';
+export { EcoleDesactiveeEvent } from './events/ecole-desactivee.event';
+export { EcoleReactiveeEvent } from './events/ecole-reactivee.event';
+export { EcoleSuspendueEvent } from './events/ecole-suspendue.event';
+export { CreateEcoleDto } from './dto/create-ecole.dto';
+export { UpdateEcoleDto } from './dto/update-ecole.dto';
+export { QueryEcoleDto } from './dto/query-ecole.dto';
+export { UpdateStatutEcoleDto } from './dto/update-statut.dto';
+export { EcoleResponseDto, PaginatedEcolesResponseDto } from './dto/ecole-response.dto';
+export { StatistiquesEcolesDto } from './dto/statistiques-ecoles.dto';
